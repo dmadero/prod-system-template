@@ -1,0 +1,2 @@
+# Future migrations land here, named NN_description.sql in order.
+# schema_v1.sql is the initial schema; subsequent changes are migrations.

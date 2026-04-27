@@ -1,0 +1,32 @@
+# Environments / secrets — NEVER commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-secret.*
+
+# Logs / OS noise
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+
+# Language tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local n8n data (workflows are exported as JSON to /workflows; this is for runtime state if you ever run n8n locally)
+.n8n/
+
+# Coolify exports / DB dumps — these go to backup storage, never the repo
+*.dump
+*.sql.gz
+backups/
