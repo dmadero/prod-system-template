@@ -1,7 +1,7 @@
 ---
 id: 02-01
 title: Calendar import — both Gmail accounts into Postgres
-status: pending
+status: done
 prereqs: [00-05, 01-03]
 unblocks: []
 ---

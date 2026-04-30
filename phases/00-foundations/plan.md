@@ -7,12 +7,12 @@
 | # | Task | Status | Notes |
 |---|---|---|---|
 | 01 | [Cloudflare DNS migration](tasks/01-cloudflare-dns.md) | done | Already migrated; awaiting green check + email round-trip verification |
-| 02 | [Hetzner VPS provisioning](tasks/02-hetzner-vps.md) | pending | Sign up, create CX22, SSH, point DNS A records |
-| 03 | [Coolify install + Cloudflare Tunnel](tasks/03-coolify-install.md) | pending | Blocked by 02 |
+| 02 | [Hetzner VPS provisioning](tasks/02-hetzner-vps.md) | done | Sign up, create CX22, SSH, point DNS A records |
+| 03 | [Coolify install + Cloudflare Tunnel](tasks/03-coolify-install.md) | done | Blocked by 02 |
 | 04 | [Meta Business verification](tasks/04-meta-verification.md) | pending | **Start day 1** — long-running approval |
-| 05 | [Google OAuth setup](tasks/05-google-oauth.md) | pending | Both Gmail accounts |
-| 06 | [Repo scaffold + push to GitHub](tasks/06-repo-scaffold.md) | in-progress | Scaffold exists; push to remote remaining |
-| 07 | [Pocket setup + Claude Connector](tasks/07-pocket-setup.md) | pending | Blocked by device arrival |
+| 05 | [Google OAuth setup](tasks/05-google-oauth.md) | done | Both Gmail accounts |
+| 06 | [Repo scaffold + push to GitHub](tasks/06-repo-scaffold.md) | done | Scaffold exists; pushed to GitHub |
+| 07 | [Pocket setup + Claude Connector](tasks/07-pocket-setup.md) | in-progress | Blocked by device arrival |
 
 ## Parallelization plan
 

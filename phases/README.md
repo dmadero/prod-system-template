@@ -5,8 +5,8 @@ The 4–6 week build, broken into seven phases. Each has its own folder with a `
 | # | Folder | Outcome | Status | Target dates |
 |---|---|---|---|---|
 | 00 | `00-foundations/` | Hosting + accounts ready; SSL working; approvals submitted | in-progress | 2026-04-27 → 2026-05-03 |
-| 01 | `01-data-orchestration/` | n8n + Postgres up; Notion ↔ Postgres bidi task sync | pending | 2026-05-04 → 2026-05-10 |
-| 02 | `02-capture/` | Calendar, Gmail, Notion meetings, Pocket all flowing into Postgres | pending | 2026-05-11 → 2026-05-17 |
+| 01 | `01-data-orchestration/` | n8n + Postgres up; Notion ↔ Postgres bidi task sync | done | 2026-05-04 → 2026-05-10 |
+| 02 | `02-capture/` | Calendar, Gmail, Notion meetings, Pocket all flowing into Postgres | in-progress | 2026-05-11 → 2026-05-17 |
 | 03 | `03-whatsapp/` | WhatsApp brain: capture, query, voice memos, intent routing | pending | 2026-05-18 → 2026-05-24 |
 | 04 | `04-automation-loop/` | **MVP** — daily briefings, meeting follow-ups, evening + weekly reviews running on cron | pending | 2026-05-25 → 2026-05-31 |
 | 05 | `05-hardening/` | Backups, switch tests, runbooks, cost dashboard | pending | 2026-06-01 → 2026-06-07 |
