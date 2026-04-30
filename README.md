@@ -1,6 +1,6 @@
 # productivity-system
 
-Daniel's personal AI productivity system. Captures, processes, plans, and acts — sovereign data, mobile-first, conversational via WhatsApp.
+A personal AI productivity system. Captures, processes, plans, and acts — sovereign data, mobile-first, conversational via WhatsApp.
 
 ## Quickstart
 
@@ -24,16 +24,15 @@ If you're Claude Code, start with **`CLAUDE.md`**.
 
 ## Domain
 
-`suasie.co` — Cloudflare DNS, Google Workspace email.
+`YOUR_DOMAIN.tld` — Cloudflare DNS.
 
-- `automation.suasie.co` — Coolify dashboard
-- `n8n.suasie.co` — n8n editor (Cloudflare Tunnel, no public ports)
-- `db.suasie.co` — Supabase Studio (Cloudflare Tunnel, no public ports)
-- `wa.suasie.co` — Meta WhatsApp webhook (the only public-facing endpoint)
+- `automation.YOUR_DOMAIN.tld` — Coolify dashboard
+- `n8n.YOUR_DOMAIN.tld` — n8n editor (Cloudflare Tunnel, no public ports)
+- `db.YOUR_DOMAIN.tld` — Supabase Studio (Cloudflare Tunnel, no public ports)
+- `wa.YOUR_DOMAIN.tld` — Meta WhatsApp webhook (the only public-facing endpoint)
 
 ## Companion docs
 
-The mobile-friendly dashboard for Daniel lives in Notion:
-https://www.notion.so/34f1e518c93a8137a1c8d92a6da8429d
+The mobile-friendly dashboard lives in Notion: YOUR_NOTION_HUB_URL
 
 This repo is the operational source of truth.

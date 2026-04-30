@@ -6,7 +6,7 @@
 
 ## Definition of done
 
-- [ ] Calendar for next 14 days mirrored into `events` (both `dimadero@gmail.com` and `daniel@almaivf.com`); daily plan page in Notion auto-populates
+- [ ] Calendar for next 14 days mirrored into `events` (both `YOUR_PRIMARY_ACCOUNT@gmail.com` and `YOUR_SECONDARY_ACCOUNT@gmail.com`); daily plan page in Notion auto-populates
 - [ ] At least 5 emails correctly classified end-to-end (`action` / `FYI` / `noise`); spot-check the action items
 - [ ] At least 2 Notion meeting notes have produced action items in `tasks` automatically
 - [ ] Pocket recordings ingested into `meetings` automatically; action items appear in `tasks` with venture tags

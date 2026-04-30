@@ -1,7 +1,7 @@
 ---
 id: 00-07
 title: Pocket device setup + Claude Connector smoke test
-status: in-progress
+status: pending
 prereqs: []
 unblocks: [02-04]
 ---
@@ -75,6 +75,6 @@ After the smoke test passes, add a one-paragraph note to `docs/architecture.md` 
 
 ## Notes
 
-- **If the Pocket Claude Connector isn't actually a hosted MCP server** but is some other shape (e.g., an OAuth2 connector that surfaces in claude.ai's connector list, but not as a programmable MCP) — flag this early. The Phase 02 plan assumes programmable MCP. If it turns out to be claude.ai-only, the fallback is: have Pocket email summaries to a `pocket@suasie.co` alias, watch the inbox via Gmail webhook in n8n.
+- **If the Pocket Claude Connector isn't actually a hosted MCP server** but is some other shape (e.g., an OAuth2 connector that surfaces in claude.ai's connector list, but not as a programmable MCP) — flag this early. The Phase 02 plan assumes programmable MCP. If it turns out to be claude.ai-only, the fallback is: have Pocket email summaries to a `pocket@YOUR_DOMAIN.tld` alias, watch the inbox via Gmail webhook in n8n.
 - **Privacy:** Pocket records continuously when active. Be deliberate about when it's on, especially in confidential meetings (clinics, legal calls, anything HIPAA-adjacent). Build a habit of physically muting / pausing when context demands it.
 - **Battery:** the device's battery life is the real-world ceiling on capture. Plan for ~6–8 hour days; charge nightly.

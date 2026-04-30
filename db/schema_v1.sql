@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS tasks (
                 CHECK (status IN ('open', 'in_progress', 'done', 'cancelled')),
   due_at        timestamptz,
   venture       text NOT NULL DEFAULT 'personal'
-                CHECK (venture IN ('alma_ivf', 'almaos', 'pronacera', 'rhri', 'alma_medica', 'personal')),
+                CHECK (venture IN ('venture_b', 'venture_c', 'venture_d', 'venture_e', 'venture_f', 'personal')),
   source_kind   text CHECK (source_kind IN ('meeting', 'email', 'whatsapp', 'manual', 'pocket')),
   source_ref    jsonb,
   notion_page_id text,
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS meetings (
   embedding     vector(1024),  -- for semantic search; populate when extracting
   action_items_extracted_at timestamptz,
   venture       text DEFAULT 'personal'
-                CHECK (venture IN ('alma_ivf', 'almaos', 'pronacera', 'rhri', 'alma_medica', 'personal')),
+                CHECK (venture IN ('venture_b', 'venture_c', 'venture_d', 'venture_e', 'venture_f', 'personal')),
   created_at    timestamptz NOT NULL DEFAULT now(),
   updated_at    timestamptz NOT NULL DEFAULT now()
 );
@@ -110,13 +110,13 @@ CREATE TRIGGER trg_messages_updated_at BEFORE UPDATE ON messages
 CREATE TABLE IF NOT EXISTS events (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   calendar_event_id text NOT NULL,
-  account       text NOT NULL,    -- 'dimadero@gmail.com' or 'daniel@almaivf.com'
+  account       text NOT NULL,    -- 'YOUR_PRIMARY_ACCOUNT@gmail.com' or 'YOUR_SECONDARY_ACCOUNT@gmail.com'
   title         text,
   starts_at     timestamptz,
   ends_at       timestamptz,
   attendees     jsonb DEFAULT '[]'::jsonb,
   venture       text DEFAULT 'personal'
-                CHECK (venture IN ('alma_ivf', 'almaos', 'pronacera', 'rhri', 'alma_medica', 'personal')),
+                CHECK (venture IN ('venture_b', 'venture_c', 'venture_d', 'venture_e', 'venture_f', 'personal')),
   related_meeting_id uuid REFERENCES meetings(id) ON DELETE SET NULL,
   raw           jsonb,            -- full Google Calendar event payload for re-extraction later
   created_at    timestamptz NOT NULL DEFAULT now(),
@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS decisions (
   made_in_kind  text CHECK (made_in_kind IN ('meeting', 'message', 'manual')),
   made_in_id    uuid,             -- foreign key to meetings or messages depending on kind
   venture       text DEFAULT 'personal'
-                CHECK (venture IN ('alma_ivf', 'almaos', 'pronacera', 'rhri', 'alma_medica', 'personal')),
+                CHECK (venture IN ('venture_b', 'venture_c', 'venture_d', 'venture_e', 'venture_f', 'personal')),
   rationale     text,
   embedding     vector(1024),
   created_at    timestamptz NOT NULL DEFAULT now(),

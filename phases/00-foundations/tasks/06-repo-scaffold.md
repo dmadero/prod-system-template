@@ -1,7 +1,7 @@
 ---
 id: 00-06
 title: Repo scaffold + push to private GitHub
-status: done
+status: pending
 prereqs: []
 unblocks: []
 ---

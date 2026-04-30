@@ -1,7 +1,7 @@
 ---
 id: 01-05
 title: Notion → Postgres sync workflow
-status: done
+status: pending
 prereqs: [01-03, 01-04]
 unblocks: []
 ---

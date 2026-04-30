@@ -37,7 +37,7 @@
       "name": "Execute a SQL query",
       "credentials": {
         "postgres": {
-          "id": "asQLcr65RFDJo8Rs",
+          "id": "YOUR_POSTGRES_CRED_ID",
           "name": "Postgres account"
         }
       }
@@ -48,7 +48,7 @@
         "operation": "getAll",
         "databaseId": {
           "__rl": true,
-          "value": "ae0d1a11c7c64626a99466851bd54929",
+          "value": "YOUR_PROJECTS_DB_ID",
           "mode": "id"
         },
         "returnAll": true,
@@ -66,7 +66,7 @@
       "name": "Project database changes",
       "credentials": {
         "notionApi": {
-          "id": "pGA4v0k9w2lqfBVQ",
+          "id": "YOUR_NOTION_CRED_ID",
           "name": "Notion account"
         }
       }
@@ -77,7 +77,7 @@
         "operation": "getAll",
         "databaseId": {
           "__rl": true,
-          "value": "0129615182b44045950fe3c1186927e5",
+          "value": "YOUR_TASKS_DB_ID",
           "mode": "id"
         },
         "returnAll": true,
@@ -95,7 +95,7 @@
       "name": "Tasks db changes",
       "credentials": {
         "notionApi": {
-          "id": "pGA4v0k9w2lqfBVQ",
+          "id": "YOUR_NOTION_CRED_ID",
           "name": "Notion account"
         }
       }
@@ -157,7 +157,7 @@
       "name": "Execute a SQL query1",
       "credentials": {
         "postgres": {
-          "id": "asQLcr65RFDJo8Rs",
+          "id": "YOUR_POSTGRES_CRED_ID",
           "name": "Postgres account"
         }
       }
@@ -247,7 +247,7 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -258,8 +258,8 @@
   "versionId": "75a52d35-283f-43a1-b652-abdc14c13e6b",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "197408e85ebacc7ec94a30122f9a1b1a0495f89e018bc426e8a9e8c244d28c5e"
+    "instanceId": "YOUR_INSTANCE_ID"
   },
-  "id": "3K8V3LUOnyQZLY3H",
+  "id": "YOUR_WORKFLOW_ID_2",
   "tags": []
 }

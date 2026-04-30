@@ -23,7 +23,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const item = $input.item.json;\nconst account = 'dimadero@gmail.com';                     \nconst venture = 'personal';                                         \n\nconst q = (v) => (v !== null && v !== undefined)\n    ? `'${v.toString().replace(/'/g, \"''\")}'`               \n    : 'NULL';                                                \n  const attendees = JSON.stringify(\n    (item.attendees ?? []).map(a => ({ email: a.email, response: a.responseStatus }))\n  );\n\n  const sql = `\n  INSERT INTO events (calendar_event_id, account, title, starts_at, ends_at, attendees, venture, raw)\n  VALUES (           \n    ${q(item.id)},\n    ${q(account)},\n    ${q(item.summary)},\n    ${q(item.start?.dateTime ?? item.start?.date)},\n    ${q(item.end?.dateTime ?? item.end?.date)},\n    '${attendees.replace(/'/g, \"''\")}'::jsonb,              \n    ${q(venture)},\n    '${JSON.stringify(item).replace(/'/g, \"''\")}'::jsonb\n  )\n  ON CONFLICT (account, calendar_event_id) DO UPDATE SET\n    title = EXCLUDED.title,                                 \n    starts_at = EXCLUDED.starts_at,\n    ends_at = EXCLUDED.ends_at,\n    attendees = EXCLUDED.attendees,\n    raw = EXCLUDED.raw,\n    updated_at = now()`;\n  return { json: { sql } };"
+        "jsCode": "const item = $input.item.json;\nconst account = 'YOUR_PRIMARY_ACCOUNT@gmail.com';                     \nconst venture = 'YOUR_VENTURE_A';                                         \n\nconst q = (v) => (v !== null && v !== undefined)\n    ? `'${v.toString().replace(/'/g, \"''\")}'`               \n    : 'NULL';                                                \n  const attendees = JSON.stringify(\n    (item.attendees ?? []).map(a => ({ email: a.email, response: a.responseStatus }))\n  );\n\n  const sql = `\n  INSERT INTO events (calendar_event_id, account, title, starts_at, ends_at, attendees, venture, raw)\n  VALUES (           \n    ${q(item.id)},\n    ${q(account)},\n    ${q(item.summary)},\n    ${q(item.start?.dateTime ?? item.start?.date)},\n    ${q(item.end?.dateTime ?? item.end?.date)},\n    '${attendees.replace(/'/g, \"''\")}'::jsonb,              \n    ${q(venture)},\n    '${JSON.stringify(item).replace(/'/g, \"''\")}'::jsonb\n  )\n  ON CONFLICT (account, calendar_event_id) DO UPDATE SET\n    title = EXCLUDED.title,                                 \n    starts_at = EXCLUDED.starts_at,\n    ends_at = EXCLUDED.ends_at,\n    attendees = EXCLUDED.attendees,\n    raw = EXCLUDED.raw,\n    updated_at = now()`;\n  return { json: { sql } };"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -32,12 +32,12 @@
         -64
       ],
       "id": "0cdc0ffb-5843-4607-920e-66805fcd476e",
-      "name": "map-events-dimadero"
+      "name": "map-events-primary"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const item = $input.item.json;                 \nconst account = 'daniel@almaivf.com';                     \nconst venture = 'alma_ivf';                       \n\nconst q = (v) => (v !== null && v !== undefined)\n    ? `'${v.toString().replace(/'/g, \"''\")}'`               \n    : 'NULL';                                                \n  const attendees = JSON.stringify(\n    (item.attendees ?? []).map(a => ({ email: a.email, response: a.responseStatus }))\n  );\n\n  const sql = `\n  INSERT INTO events (calendar_event_id, account, title, starts_at, ends_at, attendees, venture, raw)\n  VALUES (           \n    ${q(item.id)},\n    ${q(account)},\n    ${q(item.summary)},\n    ${q(item.start?.dateTime ?? item.start?.date)},\n    ${q(item.end?.dateTime ?? item.end?.date)},\n    '${attendees.replace(/'/g, \"''\")}'::jsonb,              \n    ${q(venture)},\n    '${JSON.stringify(item).replace(/'/g, \"''\")}'::jsonb\n  )\n  ON CONFLICT (account, calendar_event_id) DO UPDATE SET\n    title = EXCLUDED.title,                                 \n    starts_at = EXCLUDED.starts_at,\n    ends_at = EXCLUDED.ends_at,\n    attendees = EXCLUDED.attendees,\n    raw = EXCLUDED.raw,\n    updated_at = now()`;\n  return { json: { sql } };"
+        "jsCode": "const item = $input.item.json;                 \nconst account = 'YOUR_SECONDARY_ACCOUNT@gmail.com';                     \nconst venture = 'YOUR_VENTURE_B';                       \n\nconst q = (v) => (v !== null && v !== undefined)\n    ? `'${v.toString().replace(/'/g, \"''\")}'`               \n    : 'NULL';                                                \n  const attendees = JSON.stringify(\n    (item.attendees ?? []).map(a => ({ email: a.email, response: a.responseStatus }))\n  );\n\n  const sql = `\n  INSERT INTO events (calendar_event_id, account, title, starts_at, ends_at, attendees, venture, raw)\n  VALUES (           \n    ${q(item.id)},\n    ${q(account)},\n    ${q(item.summary)},\n    ${q(item.start?.dateTime ?? item.start?.date)},\n    ${q(item.end?.dateTime ?? item.end?.date)},\n    '${attendees.replace(/'/g, \"''\")}'::jsonb,              \n    ${q(venture)},\n    '${JSON.stringify(item).replace(/'/g, \"''\")}'::jsonb\n  )\n  ON CONFLICT (account, calendar_event_id) DO UPDATE SET\n    title = EXCLUDED.title,                                 \n    starts_at = EXCLUDED.starts_at,\n    ends_at = EXCLUDED.ends_at,\n    attendees = EXCLUDED.attendees,\n    raw = EXCLUDED.raw,\n    updated_at = now()`;\n  return { json: { sql } };"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -46,7 +46,7 @@
         128
       ],
       "id": "8d3690d8-9006-402d-9336-e8a2bc69cf71",
-      "name": "map-events-alma"
+      "name": "map-events-secondary"
     },
     {
       "parameters": {
@@ -64,7 +64,7 @@
       "name": "pg-upsert-events",
       "credentials": {
         "postgres": {
-          "id": "asQLcr65RFDJo8Rs",
+          "id": "YOUR_POSTGRES_CRED_ID",
           "name": "Postgres account"
         }
       }
@@ -74,7 +74,7 @@
         "operation": "getAll",
         "calendar": {
           "__rl": true,
-          "value": "dimadero@gmail.com",
+          "value": "YOUR_PRIMARY_ACCOUNT@gmail.com",
           "mode": "list",
           "cachedResultName": "Personal"
         },
@@ -90,11 +90,11 @@
         -64
       ],
       "id": "acbafe8f-5f1a-4163-b6bc-416539b46754",
-      "name": "gcal-retrieve-dimadero",
+      "name": "gcal-retrieve-primary",
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "SaiOQu4wz48JiU6d",
-          "name": "Gcal-dimadero"
+          "id": "YOUR_GCAL_PRIMARY_CRED_ID",
+          "name": "gcal-primary"
         }
       }
     },
@@ -103,9 +103,9 @@
         "operation": "getAll",
         "calendar": {
           "__rl": true,
-          "value": "daniel@almaivf.com",
+          "value": "YOUR_SECONDARY_ACCOUNT@gmail.com",
           "mode": "list",
-          "cachedResultName": "daniel@almaivf.com"
+          "cachedResultName": "YOUR_SECONDARY_ACCOUNT@gmail.com"
         },
         "returnAll": true,
         "timeMin": "={{ $now.minus({days: 1}) }}",
@@ -119,11 +119,11 @@
         128
       ],
       "id": "5fc5a63b-1d30-4fd0-9697-468d9c4cdf13",
-      "name": "gcal-retrieve-alma",
+      "name": "gcal-retrieve-secondary",
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "hfmkM5L9YP4iHhbv",
-          "name": "gcal-almaivf"
+          "id": "YOUR_GCAL_SECONDARY_CRED_ID",
+          "name": "gcal-secondary"
         }
       }
     }
@@ -134,19 +134,19 @@
       "main": [
         [
           {
-            "node": "gcal-retrieve-dimadero",
+            "node": "gcal-retrieve-primary",
             "type": "main",
             "index": 0
           },
           {
-            "node": "gcal-retrieve-alma",
+            "node": "gcal-retrieve-secondary",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "map-events-dimadero": {
+    "map-events-primary": {
       "main": [
         [
           {
@@ -157,7 +157,7 @@
         ]
       ]
     },
-    "map-events-alma": {
+    "map-events-secondary": {
       "main": [
         [
           {
@@ -168,22 +168,22 @@
         ]
       ]
     },
-    "gcal-retrieve-dimadero": {
+    "gcal-retrieve-primary": {
       "main": [
         [
           {
-            "node": "map-events-dimadero",
+            "node": "map-events-primary",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "gcal-retrieve-alma": {
+    "gcal-retrieve-secondary": {
       "main": [
         [
           {
-            "node": "map-events-alma",
+            "node": "map-events-secondary",
             "type": "main",
             "index": 0
           }
@@ -191,7 +191,7 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -200,8 +200,8 @@
   "versionId": "e9eb2c69-a477-41ee-9ff5-1d5baa33d5cc",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "197408e85ebacc7ec94a30122f9a1b1a0495f89e018bc426e8a9e8c244d28c5e"
+    "instanceId": "YOUR_INSTANCE_ID"
   },
-  "id": "NGNfdzyI2mEMi3Vs",
+  "id": "YOUR_WORKFLOW_ID",
   "tags": []
 }

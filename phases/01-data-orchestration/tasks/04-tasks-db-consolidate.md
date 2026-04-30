@@ -1,7 +1,7 @@
 ---
 id: 01-04
 title: Consolidate Notion Tasks DB
-status: done
+status: pending
 prereqs: []
 unblocks: [01-05]
 ---
@@ -12,8 +12,8 @@ unblocks: [01-05]
 
 ## Outcome
 
-- Canonical Tasks DB: `0129615182b44045950fe3c1186927e5`
-- Canonical Projects DB: `ae0d1a11c7c64626a99466851bd54929`
+- Canonical Tasks DB: `YOUR_NOTION_DB_UUID`
+- Canonical Projects DB: `YOUR_NOTION_DB_UUID`
 - Structure: Projects → Tasks → Sub-tasks (self-relation)
 - Both DBs connected to `system-prod` Notion integration
 - Migration 001 applied to add projects table + extend tasks with project_id, parent_task_id, priority, assignee, tags, summary

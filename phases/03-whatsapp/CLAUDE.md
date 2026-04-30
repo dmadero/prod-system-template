@@ -6,7 +6,7 @@
 
 ## Definition of done
 
-- [ ] Send "what are my open tasks for Alma IVF?" → correct, formatted list
+- [ ] Send "what are my open tasks for Venture B?" → correct, formatted list
 - [ ] Send a voice memo "remind me to call Antonio Tuesday" → parsed, confirmed, stored
 - [ ] Ask "what did I commit to in the Antonio call?" → cites the meeting note and lists action items
 - [ ] All inbound + outbound messages logged in `messages`
@@ -19,7 +19,7 @@ Meta Business verification not yet through. Fall back: deploy WAHA on the VPS an
 
 ## Tasks (outline)
 
-- `01-meta-webhook.md` — the n8n public webhook at `wa.suasie.co/webhook`, signature verification
+- `01-meta-webhook.md` — the n8n public webhook at `wa.YOUR_DOMAIN.tld/webhook`, signature verification
 - `02-intent-router.md` — Claude classifier with the intent enum
 - `03-capability-handlers.md` — one handler per intent
 - `04-voice-memo.md` — Whisper transcription + routing

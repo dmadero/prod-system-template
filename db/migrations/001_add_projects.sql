@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS projects (
   starts_at         timestamptz,
   ends_at           timestamptz,
   venture           text DEFAULT 'personal'
-                    CHECK (venture IN ('alma_ivf', 'almaos', 'pronacera', 'rhri', 'alma_medica', 'personal')),
+                    CHECK (venture IN ('venture_b', 'venture_c', 'venture_d', 'venture_e', 'venture_f', 'personal')),
   notion_updated_at timestamptz,
   created_at        timestamptz NOT NULL DEFAULT now(),
   updated_at        timestamptz NOT NULL DEFAULT now()

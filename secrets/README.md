@@ -2,7 +2,7 @@
 
 > **No actual secrets live in this repo.** This is a directory of pointers.
 
-All real secret values live in **Coolify Vault** on the production VPS, accessible via the Coolify dashboard at `https://automation.suasie.co`.
+All real secret values live in **Coolify Vault** on the production VPS, accessible via the Coolify dashboard at `https://automation.YOUR_DOMAIN.tld`.
 
 ## Why a directory and not a `.env.example`?
 

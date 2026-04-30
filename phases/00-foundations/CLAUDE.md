@@ -1,14 +1,14 @@
 # Phase 00 — Foundations
 
-**Outcome:** Hosting and accounts ready; you can deploy a Docker container with one click and reach it via HTTPS at `suasie.co`. Long-running approvals (Meta Business verification, Google OAuth) are submitted and pending in the background.
+**Outcome:** Hosting and accounts ready; you can deploy a Docker container with one click and reach it via HTTPS at `YOUR_DOMAIN.tld`. Long-running approvals (Meta Business verification, Google OAuth) are submitted and pending in the background.
 
 **Dates:** 2026-04-27 → 2026-05-03
 
 ## Definition of done
 
-- [ ] Cloudflare DNS for `suasie.co` is live; email round-trip verified
+- [ ] Cloudflare DNS for `YOUR_DOMAIN.tld` is live; email round-trip verified
 - [ ] Hetzner CX22 provisioned; SSH working; system patched
-- [ ] Coolify installed; `https://automation.suasie.co` resolves with valid cert
+- [ ] Coolify installed; `https://automation.YOUR_DOMAIN.tld` resolves with valid cert
 - [ ] All planned API keys exist and are stored in Coolify secrets
 - [ ] Meta Business verification submitted; WhatsApp Business Account + phone number registered; permanent access token generated
 - [ ] Google Cloud project exists with both Gmail accounts authorized via OAuth

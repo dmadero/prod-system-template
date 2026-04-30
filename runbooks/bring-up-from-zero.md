@@ -21,7 +21,7 @@
 8. **Smoke tests.**
    - Fire a test WhatsApp message; confirm the loop completes
    - Fire a manual `briefing` trigger; confirm it lands
-   - Confirm Cloudflare Tunnel for `n8n.suasie.co` and `db.suasie.co` is working
+   - Confirm Cloudflare Tunnel for `n8n.YOUR_DOMAIN.tld` and `db.YOUR_DOMAIN.tld` is working
 9. **Decommission old host.**
 
 ## Verification checklist
@@ -31,7 +31,7 @@
 - [ ] All four cron workflows fired on schedule for one full day
 - [ ] DNS propagation verified (`dig` from external resolver)
 
-## Notes for future-Daniel
+## Notes for future-you
 
 - Keep this runbook short. If a step takes more than a paragraph, it belongs in its own task or sub-runbook with a link from here.
 - Test this runbook at least once a quarter. If it hasn't been tested, it doesn't work.

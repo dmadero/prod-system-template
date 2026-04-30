@@ -1,14 +1,14 @@
 ---
 id: 01-02
 title: Deploy n8n via Coolify
-status: done
+status: pending
 prereqs: [01-01]
 unblocks: [01-05]
 ---
 
 # 02 — Deploy n8n
 
-**Goal:** n8n is running on the VPS, reachable at `https://n8n.suasie.co` (via Cloudflare Tunnel + Access), backed by the Supabase Postgres instance.
+**Goal:** n8n is running on the VPS, reachable at `https://n8n.YOUR_DOMAIN.tld` (via Cloudflare Tunnel + Access), backed by the Supabase Postgres instance.
 
 **Time estimate:** 15–20 min.
 
@@ -17,9 +17,9 @@ unblocks: [01-05]
 1. In Coolify → `productivity-system` project → **New Resource** → **Service** → search for **n8n**.
 2. Select the n8n template.
 3. Set environment variables:
-   - `N8N_HOST` = `n8n.suasie.co`
+   - `N8N_HOST` = `n8n.YOUR_DOMAIN.tld`
    - `N8N_PROTOCOL` = `https`
-   - `WEBHOOK_URL` = `https://n8n.suasie.co`
+   - `WEBHOOK_URL` = `https://n8n.YOUR_DOMAIN.tld`
    - `DB_TYPE` = `postgresdb`
    - `DB_POSTGRESDB_HOST` = internal Postgres hostname (from task 01)
    - `DB_POSTGRESDB_PORT` = `5432`
@@ -34,12 +34,12 @@ unblocks: [01-05]
    -- Run in Supabase Studio SQL editor
    CREATE DATABASE n8n;
    ```
-5. Set the domain to `n8n.suasie.co`. Deploy.
-6. Open `https://n8n.suasie.co` — create the owner account.
+5. Set the domain to `n8n.YOUR_DOMAIN.tld`. Deploy.
+6. Open `https://n8n.YOUR_DOMAIN.tld` — create the owner account.
 
 ## Verify
 
-- [ ] `https://n8n.suasie.co` loads n8n editor (behind Cloudflare Access)
+- [ ] `https://n8n.YOUR_DOMAIN.tld` loads n8n editor (behind Cloudflare Access)
 - [ ] Create a simple "Manual trigger → Set node" workflow and execute it successfully
 - [ ] n8n shows Postgres as the database backend (check Settings → About)
 

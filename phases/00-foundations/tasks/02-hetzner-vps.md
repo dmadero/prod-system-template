@@ -1,14 +1,14 @@
 ---
 id: 00-02
 title: Hetzner CX22 VPS provisioning
-status: done
+status: pending
 prereqs: [00-01]
 unblocks: [00-03]
 ---
 
 # 02 — Hetzner CX22 VPS provisioning
 
-**Goal:** A CX22 VPS at Hetzner running Ubuntu 24.04, reachable via SSH, with the four `suasie.co` subdomains pointing at its public IP.
+**Goal:** A CX22 VPS at Hetzner running Ubuntu 24.04, reachable via SSH, with the four `YOUR_DOMAIN.tld` subdomains pointing at its public IP.
 
 **Time estimate:** 20–30 min.
 
@@ -18,7 +18,7 @@ unblocks: [00-03]
 2. **Create a new project.** Call it `productivity-system`.
 3. **Generate an SSH key locally** (if you don't already have one):
    ```bash
-   ssh-keygen -t ed25519 -C "daniel@suasie.co" -f ~/.ssh/hetzner_productivity
+   ssh-keygen -t ed25519 -C "daniel@YOUR_DOMAIN.tld" -f ~/.ssh/hetzner_productivity
    ```
    Add the public key (`~/.ssh/hetzner_productivity.pub`) to the project's SSH keys list in the Hetzner console.
 4. **Create the server.**
@@ -29,7 +29,7 @@ unblocks: [00-03]
    - SSH key: the one you just added
    - Name: `productivity-prod-01`
 5. **Note the public IP** when the VM finishes provisioning (~30 sec).
-6. **Configure DNS in Cloudflare.** Add four A records for `suasie.co`, all pointing at the VPS IP:
+6. **Configure DNS in Cloudflare.** Add four A records for `YOUR_DOMAIN.tld`, all pointing at the VPS IP:
    - `automation` (gray cloud — Coolify needs to handle SSL itself for setup; can switch to orange after)
    - `n8n` (gray cloud — will move to Cloudflare Tunnel in Task 03)
    - `db` (gray cloud — will move to Cloudflare Tunnel in Task 03)
@@ -58,8 +58,8 @@ unblocks: [00-03]
 ## Verify
 
 - [ ] `ssh daniel@<VPS-IP>` (or root if you skipped step 8) connects
-- [ ] `dig automation.suasie.co +short` returns the VPS IP
-- [ ] `dig n8n.suasie.co +short`, `db.suasie.co +short`, `wa.suasie.co +short` all return the VPS IP
+- [ ] `dig automation.YOUR_DOMAIN.tld +short` returns the VPS IP
+- [ ] `dig n8n.YOUR_DOMAIN.tld +short`, `db.YOUR_DOMAIN.tld +short`, `wa.YOUR_DOMAIN.tld +short` all return the VPS IP
 - [ ] System reports `Ubuntu 24.04 LTS` and `apt list --upgradable` is empty
 - [ ] `ufw status` shows OpenSSH, HTTP, HTTPS allowed
 

@@ -20,7 +20,7 @@ The canonical to-do list. Notion mirrors this for visibility.
 - `title` (text)
 - `status` (text — `open` / `in_progress` / `done` / `cancelled`)
 - `due_at` (timestamptz, nullable)
-- `venture` (text — `alma_ivf` / `almaos` / `pronacera` / `rhri` / `alma_medica` / `personal`)
+- `venture` (text — `venture_a` / `venture_b` / `personal` — replace with your own venture tags)
 - `source_kind` (text — what produced this task: `meeting` / `email` / `whatsapp` / `manual`)
 - `notion_page_id` (text, nullable) — if mirrored to Notion
 - `completed_at` (timestamptz, nullable)
@@ -52,7 +52,7 @@ Inbound + outbound WhatsApp + email messages, plus any other comms surface added
 Calendar events imported from Google Calendar. One row per event.
 
 - `calendar_event_id` (text, unique, with `account` to disambiguate)
-- `account` (text — which calendar: `dimadero@gmail.com` or `daniel@almaivf.com`)
+- `account` (text — which calendar: `YOUR_PRIMARY_ACCOUNT@gmail.com` or `YOUR_SECONDARY_ACCOUNT@gmail.com`)
 - `title` (text)
 - `starts_at` / `ends_at` (timestamptz)
 - `attendees` (jsonb)
@@ -69,7 +69,7 @@ Lightweight contact directory. Auto-populated from meeting attendees and email s
 - `notes` (text, nullable)
 
 ### `decisions`
-Decisions made in meetings or via WhatsApp. Searchable so Daniel can ask "what did I decide about X".
+Decisions made in meetings or via WhatsApp. Searchable so you can ask "what did I decide about X".
 
 - `statement` (text — the decision in one sentence)
 - `made_at` (timestamptz)

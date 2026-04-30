@@ -1,7 +1,7 @@
 ---
 id: 01-03
 title: Apply schema_v1.sql to Supabase
-status: done
+status: pending
 prereqs: [01-01]
 unblocks: [01-05]
 ---
@@ -12,7 +12,7 @@ unblocks: [01-05]
 
 ## Steps
 
-1. Open https://db.suasie.co → SQL Editor → New query
+1. Open https://db.YOUR_DOMAIN.tld → SQL Editor → New query
 2. Paste contents of `db/schema_v1.sql`
 3. Run
 

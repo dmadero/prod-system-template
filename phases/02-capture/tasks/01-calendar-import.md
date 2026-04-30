@@ -1,14 +1,14 @@
 ---
 id: 02-01
 title: Calendar import — both Gmail accounts into Postgres
-status: done
+status: pending
 prereqs: [00-05, 01-03]
 unblocks: []
 ---
 
 # 01 — Calendar import
 
-**Goal:** A Google Calendar event in either `dimadero@gmail.com` or `daniel@almaivf.com` lands in the `events` table within 5 minutes. Both accounts authorize via the OAuth client built in Phase 00 (`n8n-oauth`). Default venture rule: events from `@almaivf.com` calendar tagged `alma_ivf`, otherwise `personal`.
+**Goal:** A Google Calendar event in either `YOUR_PRIMARY_ACCOUNT@gmail.com` or `YOUR_SECONDARY_ACCOUNT@gmail.com` lands in the `events` table within 5 minutes. Both accounts authorize via the OAuth client built in Phase 00 (`n8n-oauth`). Default venture rule: events from `@YOUR_SECONDARY_DOMAIN.com` calendar tagged `venture_b`, otherwise `personal`.
 
 **Time estimate:** 30–45 min.
 
@@ -17,9 +17,9 @@ unblocks: []
 1. **Authorize both Gmail accounts in n8n.**
    - n8n → **Credentials** → **New** → **Google Calendar OAuth2 API**
    - Client ID + Client Secret = the values from Phase 00 task 05 (in your password manager)
-   - Authorize with `dimadero@gmail.com` first; complete the consent flow
-   - Repeat for a second credential authorized with `daniel@almaivf.com`
-   - Name them clearly: `gcal-dimadero` and `gcal-almaivf`
+   - Authorize with `YOUR_PRIMARY_ACCOUNT@gmail.com` first; complete the consent flow
+   - Repeat for a second credential authorized with `YOUR_SECONDARY_ACCOUNT@gmail.com`
+   - Name them clearly: `gcal-primary` and `gcal-secondary`
 
 2. **Build the workflow `calendar-to-postgres-sync`.**
    - Schedule trigger: every 5 min
@@ -31,8 +31,8 @@ unblocks: []
 3. **Map Events Code template** (Run Once for Each Item):
    ```javascript
    const item = $input.item.json;
-   const account = '<set per branch: dimadero@gmail.com OR daniel@almaivf.com>';
-   const venture = account.endsWith('@almaivf.com') ? 'alma_ivf' : 'personal';
+   const account = '<set per branch: YOUR_PRIMARY_ACCOUNT@gmail.com OR YOUR_SECONDARY_ACCOUNT@gmail.com>';
+   const venture = account.endsWith('@YOUR_SECONDARY_DOMAIN.com') ? 'venture_b' : 'personal';
 
    const q = (v) => (v !== null && v !== undefined)
      ? `'${v.toString().replace(/'/g, "''")}'`
@@ -78,7 +78,7 @@ unblocks: []
 - [ ] Both calendar credentials authorized and showing as connected in n8n
 - [ ] Workflow runs without errors; both branches return events
 - [ ] `events` table populated; `account` column correctly distinguishes the two
-- [ ] Venture defaulting works (almaivf events → `alma_ivf`)
+- [ ] Venture defaulting works (secondary account events → `YOUR_VENTURE_B`)
 - [ ] Workflow JSON committed to `workflows/`
 
 ## Notes

@@ -8,7 +8,7 @@ unblocks: [03-01]
 
 # 04 — Meta Business verification + WhatsApp Business setup
 
-**Goal:** A verified Meta Business with a WhatsApp Business Account, the dedicated phone number registered, and a permanent system-user access token in Coolify. Webhook URL `https://wa.suasie.co/webhook` registered.
+**Goal:** A verified Meta Business with a WhatsApp Business Account, the dedicated phone number registered, and a permanent system-user access token in Coolify. Webhook URL `https://wa.YOUR_DOMAIN.tld/webhook` registered.
 
 **Time estimate:** 1–2 hours active work; 2–5 business days waiting for verification.
 
@@ -18,9 +18,9 @@ unblocks: [03-01]
 
 ### A. Meta Business Suite
 
-1. Go to [business.facebook.com](https://business.facebook.com). Sign in with Daniel's Facebook account (or create a fresh one tied to `daniel@almaivf.com`).
-2. Create a Meta Business — name it something stable like `Madero Productivity` (this is for the personal system; if Daniel later wants a separate Meta Business for Alma IVF or the clinic, do that as a sibling).
-3. Settings → **Business Info** → Add the business details (legal name, address, etc.). Use Alma IVF's incorporation details if Daniel wants to use the entity, or a personal sole-proprietor setup if simpler.
+1. Go to [business.facebook.com](https://business.facebook.com). Sign in with Daniel's Facebook account (or create a fresh one tied to `YOUR_SECONDARY_ACCOUNT@gmail.com`).
+2. Create a Meta Business — name it something stable like `Madero Productivity` (this is for the personal system; if Daniel later wants a separate Meta Business for Venture B or the clinic, do that as a sibling).
+3. Settings → **Business Info** → Add the business details (legal name, address, etc.). Use Venture B's incorporation details if Daniel wants to use the entity, or a personal sole-proprietor setup if simpler.
 4. Settings → **Business Verification** → submit. Required documents typically:
    - Certificate of incorporation OR sole-proprietor business registration
    - Utility bill or bank statement showing the business address
@@ -58,7 +58,7 @@ The temporary token expires every 24 hours; for production you need a permanent 
 ### E. Configure the webhook (after Task 03 finishes)
 
 1. In the Meta App dashboard → **WhatsApp → Configuration** → **Webhook**.
-2. Callback URL: `https://wa.suasie.co/webhook`
+2. Callback URL: `https://wa.YOUR_DOMAIN.tld/webhook`
 3. Verify token: a long random string you generate (e.g. `openssl rand -hex 32`). Save in Coolify Vault as `META_WEBHOOK_VERIFY_TOKEN`.
 4. Subscribe to fields: `messages`, `message_status`, `messaging_postbacks`.
 5. The webhook won't successfully verify until the n8n endpoint is built in Phase 03 — that's expected. Come back to this step at the start of Phase 03.

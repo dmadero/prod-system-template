@@ -1,10 +1,10 @@
 # AI Productivity System
 
-A self-hosted automation brain that captures Daniel's day across Calendar, Gmail, Notion, Pocket, and WhatsApp — and lets him interact with it from his phone via WhatsApp (Meta Cloud API direct). All durable state lives in Postgres on infra Daniel controls.
+A self-hosted automation brain that captures your day across Calendar, Gmail, Notion, Pocket, and WhatsApp — and lets him interact with it from his phone via WhatsApp (Meta Cloud API direct). All durable state lives in Postgres on infra you control.
 
 ## Operating principles
 
-1. **Sovereignty.** Durable state lives in Postgres on infra Daniel controls. Third-party tools are surfaces and connectors, never the system of record.
+1. **Sovereignty.** Durable state lives in Postgres on infra you control. Third-party tools are surfaces and connectors, never the system of record.
 2. **Portability.** Every component is replaceable in under a week. Workflow definitions are JSON files in this repo.
 3. **Mobile-first.** If a daily action requires a laptop, it doesn't count as shipped.
 4. **Notion as glass.** Notion is the user-facing dashboard. Postgres is the truth.
@@ -47,7 +47,7 @@ secrets/README.md    ← pointer only — actual secrets live in Coolify
 
 **Finishing a task.** Update the task's frontmatter (`status: done`), append a one-line entry to `phases/{current}/notes.md` (`YYYY-MM-DD — what changed — any gotcha`), and check it off in the phase's `plan.md`. Use `/finish-task` to do this in one step.
 
-**Making a decision.** Append to `docs/decisions.md` with the date and rationale. Mirror the entry to the Notion Decisions log so Daniel sees it on mobile.
+**Making a decision.** Append to `docs/decisions.md` with the date and rationale. Mirror the entry to the Notion Decisions log so you see it on mobile.
 
 **Discovering an unknown.** Add to `docs/open-questions.md` with a proposed answer and a target resolution phase.
 
@@ -62,15 +62,15 @@ secrets/README.md    ← pointer only — actual secrets live in Coolify
 
 ## Current state
 
-- **Currently in:** `phases/02-capture/`
-- **Domain:** `suasie.co` (DNS at Cloudflare, Google Workspace email preserved)
+- **Currently in: `phases/00-foundations/``
+- **Domain:** `YOUR_DOMAIN.tld` (DNS at Cloudflare, )
 - **Hosting:** Hetzner CX22 — to be provisioned in `phases/00-foundations/tasks/02-hetzner-vps.md`
 - **Long-running approval in flight:** Meta Business verification (Task 04)
-- **Companion device on the way:** Pocket by HeyPocket (Task 07)
+
 
 ## Where the canonical "explanation for humans" lives
 
 The Notion AI Productivity System hub is the mobile-friendly dashboard:
-https://www.notion.so/34f1e518c93a8137a1c8d92a6da8429d
+YOUR_NOTION_HUB_URL
 
-When making decisions or completing milestones, mirror the headline to Notion. The repo is the operational source of truth; Notion is the surface Daniel reads on his phone.
+When making decisions or completing milestones, mirror the headline to Notion. The repo is the operational source of truth; Notion is the surface you read on your phone.

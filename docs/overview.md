@@ -1,14 +1,14 @@
 # Overview
 
-> The canonical, mobile-friendly version of this lives in Notion: https://www.notion.so/34f1e518c93a817487a0c44f51d56a32 — keep that one and this one in rough sync.
+> The canonical, mobile-friendly version of this lives in Notion: YOUR_NOTION_HUB_URL — keep that one and this one in rough sync.
 
 ## One-liner
 
-A self-hosted automation brain that captures everything happening in Daniel's day, turns conversation and inbox into structured tasks, and lets him talk to it from his phone via WhatsApp — with the data underneath owned end-to-end.
+A self-hosted automation brain that captures everything happening in your day, turns conversation and inbox into structured tasks, and lets him talk to it from his phone via WhatsApp — with the data underneath owned end-to-end.
 
 ## Vision
 
-Daniel runs multiple ventures (Alma IVF, AlmaOS, Pronacera, RHRI, Alma Medica). The bottleneck is that information lives in fragments: meetings happen, decisions get made, follow-ups get forgotten, the inbox compounds. This system is the stitcher — it listens across tools, extracts what matters, files it correctly, nudges at the right moment, and is reachable from his phone. It is *his* (his data, his infra, swappable parts) — not a SaaS contract he can't unwind.
+You run multiple ventures (Venture B, Venture C, Venture D, Venture E, Venture F). The bottleneck is that information lives in fragments: meetings happen, decisions get made, follow-ups get forgotten, the inbox compounds. This system is the stitcher — it listens across tools, extracts what matters, files it correctly, nudges at the right moment, and is reachable from your phone. It is *yours* (your data, your infra, swappable parts) — not a SaaS contract he can't unwind.
 
 ## Capability scope
 
@@ -24,9 +24,9 @@ Four verbs, in order of how data flows:
 
 ### WhatsApp counterparty scope
 
-- **Phase 1 (MVP):** Daniel only. One counterparty.
-- **Phase 2 (post-MVP, deferred):** Trusted-circle capture only — Erin / EA / co-founders can drop tasks via WhatsApp, scoped via a `whatsapp_users` table with `capture_only` permission.
-- **Hard out of scope for this build:** replying to third parties on Daniel's behalf, group-chat listening, clinic/patient WhatsApp use cases. The clinic case is a future *separate* system; this build is its learning vehicle.
+- **Phase 1 (MVP):** you only. One counterparty.
+- **Phase 2 (post-MVP, deferred):** Trusted-circle capture only — trusted contacts can drop tasks via WhatsApp, scoped via a `whatsapp_users` table with `capture_only` permission.
+- **Hard out of scope for this build:** replying to third parties on your behalf, group-chat listening, clinic/patient WhatsApp use cases. The clinic case is a future *separate* system; this build is its learning vehicle.
 
 ## Target architecture
 
@@ -43,7 +43,7 @@ Five layers:
 ## Out of scope (first 6 weeks)
 
 - Multi-user access in MVP (Phase 2 trusted-circle capture is post-MVP)
-- WhatsApp replying on Daniel's behalf to third parties
+- WhatsApp replying on your behalf to third parties
 - WhatsApp group-chat listening
 - Clinic / patient WhatsApp comms (separate future system)
 - Replacing Notion as the writing surface

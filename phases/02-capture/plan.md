@@ -6,7 +6,7 @@ See `CLAUDE.md` in this folder for outcome, DoD, risk.
 
 | # | Task | Status |
 |---|---|---|
-| 01 | Calendar import (both accounts) | done |
+| 01 | Calendar import (both accounts) | pending |
 | 02 | Gmail triage classifier | pending |
 | 03 | Notion meeting notes ingestion | pending |
 | 04 | Pocket ingestion via Claude Connector | pending |

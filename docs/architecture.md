@@ -53,7 +53,7 @@ flowchart LR
 | LLM | **Claude API** + **Whisper** for audio | OpenAI, local Llama via Ollama | Best reasoning at the price; clean fallback | Medium — prompts may need tuning |
 | WhatsApp | **Meta Cloud API** (direct) | Twilio, WAHA self-hosted, wa-automate | Official, no middleman, free for first 1k convos/mo | Low — WAHA fallback documented |
 | Hosting | **Hetzner CX22 + Coolify** | Mac mini at home, Pi, Railway, Render | Reliable + cheap + sovereign-ready | Low — Coolify supports moving stacks |
-| Surfaces | **Notion** + **WhatsApp** + **iOS Shortcuts** | Obsidian, Apple Reminders, Slack | Already in Daniel's daily flow | Low — surfaces are easiest to swap |
+| Surfaces | **Notion** + **WhatsApp** + **iOS Shortcuts** | Obsidian, Apple Reminders, Slack | Already in your daily flow | Low — surfaces are easiest to swap |
 
 ## The big trade-off
 
@@ -74,6 +74,6 @@ The Week 5 hardening pass writes and tests this runbook.
 
 - **Where data lives.** Postgres on the VPS, encrypted at rest. Daily `pg_dump` to Backblaze B2 (~$0.005/GB).
 - **Secrets.** Coolify secret store. Never in workflow JSON exports.
-- **Auth.** n8n editor and Supabase Studio behind Cloudflare Tunnel — no public ports open. Only `wa.suasie.co` (the Meta webhook) is publicly reachable, and it's signed via Meta's `X-Hub-Signature-256` header against the app secret.
+- **Auth.** n8n editor and Supabase Studio behind Cloudflare Tunnel — no public ports open. Only `wa.YOUR_DOMAIN.tld` (the Meta webhook) is publicly reachable, and it's signed via Meta's `X-Hub-Signature-256` header against the app secret.
 - **Backups.** Daily DB snapshot + weekly object-storage snapshot + monthly full-VM snapshot via Hetzner.
 - **Audit.** Every workflow logs to an `events` table; every LLM call logs prompt + response + cost.

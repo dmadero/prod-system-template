@@ -6,9 +6,9 @@
 
 ## Definition of done
 
-- [ ] Supabase Studio reachable at `db.suasie.co` (via Cloudflare Tunnel + Access)
+- [ ] Supabase Studio reachable at `db.YOUR_DOMAIN.tld` (via Cloudflare Tunnel + Access)
 - [ ] All seven core tables exist (run `db/schema_v1.sql`)
-- [ ] n8n editor reachable at `n8n.suasie.co` (via Cloudflare Tunnel + Access); "hello world" workflow runs successfully
+- [ ] n8n editor reachable at `n8n.YOUR_DOMAIN.tld` (via Cloudflare Tunnel + Access); "hello world" workflow runs successfully
 - [ ] Canonical Notion Tasks DB chosen (resolves the open question); older Tasks DBs renamed `[ARCHIVED]`
 - [ ] Adding a task in Notion appears in `tasks` within 5 min
 - [ ] Updating a task's status in Postgres appears in Notion within 30 sec
