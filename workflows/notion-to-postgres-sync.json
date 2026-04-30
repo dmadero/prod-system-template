@@ -1,0 +1,265 @@
+{
+  "name": "notion-to-postgres-sync",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ba1d010c-0f2b-4287-b2df-0af5b40c8492",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $json.sql }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        864,
+        0
+      ],
+      "id": "0d2e7479-038b-4172-b198-9c848312c1f5",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "asQLcr65RFDJo8Rs",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "ae0d1a11c7c64626a99466851bd54929",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "filterType": "json",
+        "filterJson": "{                                                                                                                                                                       \"timestamp\": \"last_edited_time\",                                                                                                                                      \"last_edited_time\": {                                                                                                                                                   \"after\": \"one_week_ago\"                                    }                                                                                                                                                                   }   ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "d34d6dd8-115a-47e5-b174-985fcc307dd2",
+      "name": "Project database changes",
+      "credentials": {
+        "notionApi": {
+          "id": "pGA4v0k9w2lqfBVQ",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "value": "0129615182b44045950fe3c1186927e5",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "filterType": "json",
+        "filterJson": "{                                                                                                                                                                       \"timestamp\": \"last_edited_time\",                                                                                                                                      \"last_edited_time\": {                                                                                                                                                   \"after\": \"one_week_ago\"                                    }                                                                                                                                                                   }   ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        208
+      ],
+      "id": "04b8771e-4b0f-4546-a257-270d395a2ba7",
+      "name": "Tasks db changes",
+      "credentials": {
+        "notionApi": {
+          "id": "pGA4v0k9w2lqfBVQ",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const since = new Date(Date.now() - 6 * 60 * 1000).toISOString();\n  return [{ json: { since } }];    "
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c09735f1-93d9-4b5d-8bda-c86449876cb2",
+      "name": "Calculate since"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const item = $input.item.json;                                                                                                                                     \n                                                                                                                                                                     \n  const q = (v) => (v !== null && v !== undefined)                                                                                                                   \n    ? `'${v.toString().replace(/'/g, \"''\")}'`               \n    : 'NULL';                                                                                                                                                        \n                                                            \n  const sql = `\n  INSERT INTO projects (notion_page_id, name, status, priority, owner, starts_at, ends_at, notion_updated_at)\n  VALUES (                                                                                                                                                           \n    ${q(item.id)},\n    ${q(item.property_project_name ?? item.name)},                                                                                                                   \n    ${q(item.property_status)},                             \n    ${q(item.property_priority)},\n    ${q(item.property_owner?.[0])},                                                                                                                                  \n    ${q(item.property_dates?.start)},\n    ${q(item.property_dates?.end)},                                                                                                                                  \n    ${q(item.last_edited_time)}                             \n  )                                                                                                                                                                  \n  ON CONFLICT (notion_page_id) DO UPDATE SET\n    name = EXCLUDED.name,                                                                                                                                            \n    status = EXCLUDED.status,                               \n    priority = EXCLUDED.priority,\n    owner = EXCLUDED.owner,\n    starts_at = EXCLUDED.starts_at,                                                                                                                                  \n    ends_at = EXCLUDED.ends_at,\n    notion_updated_at = EXCLUDED.notion_updated_at,                                                                                                                  \n    updated_at = now()`;                                    \n                                                                                                                                                                     \n  return { json: { sql } };\n                                                                                                                                            "
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        0
+      ],
+      "id": "27705c7f-f2a6-43ae-aca7-37d801cc4146",
+      "name": "Map Projects"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const item = $input.item.json;                                                                                                                                     \n                                                                                                                                                                     \n  const statusMap = {                                                                                                                                                \n    'Not started': 'open',                                                                                                                                           \n    'In progress': 'in_progress',                                                                                                                                    \n    'Done': 'done',\n    'Archived': 'cancelled'                                                                                                                                          \n  };                   \n\n  return {                                                                                                                                                           \n    json: {\n      notion_page_id: item.id,                                                                                                                                       \n      title: item.property_task_name ?? item.name ?? '',\n      status: statusMap[item.property_status] ?? 'open',                                                                                                             \n      due_at: item.property_due?.start ?? null,\n      priority: item.property_priority ?? null,                                                                                                                      \n      assignee: item.property_assignee?.[0] ?? null,\n      tags: JSON.stringify(item.property_tags ?? []),                                                                                                                \n      summary: item.property_summary ?? null,                                                                                                                        \n      notion_project_id: item.property_project?.[0] ?? null,\n      notion_parent_task_id: item.property_parent_task?.[0] ?? null,                                                                                                 \n      notion_updated_at: item.last_edited_time ?? null\n    }                                                                                                                                                                \n  };                   \n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        224
+      ],
+      "id": "b1688741-9d93-4444-a503-ec8a44cec38b",
+      "name": "Map Tasks"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "  INSERT INTO tasks (notion_page_id, title, status, due_at, priority, assignee, tags, summary, notion_updated_at)                                                    \n  VALUES (                                                                                                                                                           \n    '{{ $json.notion_page_id }}',                                                                                                                                    \n    '{{ $json.title }}',                                                                                                                                             \n    '{{ $json.status }}',                                                                                                                                            \n    {{ $json.due_at ? `'${$json.due_at}'` : 'NULL' }},\n    {{ $json.priority ? `'${$json.priority}'` : 'NULL' }},                                                                                                           \n    {{ $json.assignee ? `'${$json.assignee}'` : 'NULL' }},  \n    '{{ $json.tags }}',                                                                                                                                              \n    {{ $json.summary ? `'${$json.summary.replace(/'/g, \"''\")}'` : 'NULL' }},\n    {{ $json.notion_updated_at ? `'${$json.notion_updated_at}'` : 'NULL' }}                                                                                          \n  )                                                         \n  ON CONFLICT (notion_page_id) DO UPDATE SET                                                                                                                         \n    title = EXCLUDED.title,                                                                                                                                          \n    status = EXCLUDED.status,\n    due_at = EXCLUDED.due_at,                                                                                                                                        \n    priority = EXCLUDED.priority,                           \n    assignee = EXCLUDED.assignee,\n    tags = EXCLUDED.tags,\n    summary = EXCLUDED.summary,                                                                                                                                      \n    notion_updated_at = EXCLUDED.notion_updated_at,\n    updated_at = now();                                                                                                                                              \n                               ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        912,
+        224
+      ],
+      "id": "2db6c457-4efc-4084-a32d-3afa42abf53d",
+      "name": "Execute a SQL query1",
+      "credentials": {
+        "postgres": {
+          "id": "asQLcr65RFDJo8Rs",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Calculate since",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Project database changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        []
+      ]
+    },
+    "Project database changes": {
+      "main": [
+        [
+          {
+            "node": "Map Projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks db changes": {
+      "main": [
+        [
+          {
+            "node": "Map Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate since": {
+      "main": [
+        [
+          {
+            "node": "Project database changes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tasks db changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Projects": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Tasks": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "75a52d35-283f-43a1-b652-abdc14c13e6b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "197408e85ebacc7ec94a30122f9a1b1a0495f89e018bc426e8a9e8c244d28c5e"
+  },
+  "id": "3K8V3LUOnyQZLY3H",
+  "tags": []
+}

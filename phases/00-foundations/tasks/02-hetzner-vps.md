@@ -1,7 +1,7 @@
 ---
 id: 00-02
 title: Hetzner CX22 VPS provisioning
-status: pending
+status: done
 prereqs: [00-01]
 unblocks: [00-03]
 ---

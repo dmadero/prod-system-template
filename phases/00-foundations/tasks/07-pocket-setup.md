@@ -1,7 +1,7 @@
 ---
 id: 00-07
 title: Pocket device setup + Claude Connector smoke test
-status: pending
+status: in-progress
 prereqs: []
 unblocks: [02-04]
 ---

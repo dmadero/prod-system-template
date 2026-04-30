@@ -1,7 +1,7 @@
 ---
 id: 00-03
 title: Coolify install + Cloudflare Tunnel for admin surfaces
-status: pending
+status: done
 prereqs: [00-02]
 unblocks: [01-01, 01-02]
 ---

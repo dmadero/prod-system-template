@@ -62,7 +62,7 @@ secrets/README.md    ← pointer only — actual secrets live in Coolify
 
 ## Current state
 
-- **Currently in:** `phases/00-foundations/`
+- **Currently in:** `phases/02-capture/`
 - **Domain:** `suasie.co` (DNS at Cloudflare, Google Workspace email preserved)
 - **Hosting:** Hetzner CX22 — to be provisioned in `phases/00-foundations/tasks/02-hetzner-vps.md`
 - **Long-running approval in flight:** Meta Business verification (Task 04)

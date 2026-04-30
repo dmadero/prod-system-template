@@ -1,7 +1,7 @@
 ---
 id: 00-05
 title: Google Cloud project + OAuth for Gmail + Calendar
-status: pending
+status: done
 prereqs: []
 unblocks: [02-01, 02-02]
 ---
